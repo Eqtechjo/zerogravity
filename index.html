@@ -1,0 +1,1033 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Zero Gravity Productions</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+  /* Performance hints */
+img, section, header, .work{
+  backface-visibility:hidden;
+  transform:translateZ(0);
+}
+
+.low-power *{
+  animation:none !important;
+  transition:none !important;
+}
+html, body {
+  cursor: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'><path fill='%2322A006' d='M4 2 L4 26 L10 20 L14 30 L18 28 L14 18 L22 18 Z'/></svg>") 4 4, auto;
+}
+:root{
+  --black:#0a0a0a;
+  --black-soft:#111;
+  --white:#ffffff;
+  --muted:#9a9a9a;
+  --green:#22A006;
+}
+
+*{margin:0;padding:0;box-sizing:border-box}
+
+body{
+  font-family:'Inter',sans-serif;
+  background:var(--black);
+  color:var(--white);
+  overflow-x:hidden;
+}
+body.intro-lock{overflow:hidden}
+
+.work{
+  position:relative;
+  overflow:hidden;
+  perspective:1200px;
+}
+/* Grain */
+body::after{
+  content:"";
+  position:fixed;
+  inset:0;
+  background-image:url("https://grainy-gradients.vercel.app/noise.svg");
+  opacity:.07;
+  pointer-events:none;
+  z-index:999;
+}
+
+a{text-decoration:none;color:inherit}
+
+/* ================= HEADER ================= */
+header{
+  position:fixed;
+  top:0;left:0;
+  width:100%;
+  height:90px;
+  padding:0 10%;
+  display:grid;
+  grid-template-columns:auto 1fr auto;
+  align-items:center;
+  background:linear-gradient(to bottom,rgba(0,0,0,.7),transparent);
+  z-index:100;
+}
+
+.logo img{height:80px}
+
+/* Menu */
+nav{
+  display:flex;
+  justify-content:center;
+  gap:48px;
+}
+nav a{
+  font-size:.8rem;
+  letter-spacing:2px;
+  color:var(--muted);
+  position:relative;
+}
+nav a::after{
+  content:"";
+  position:absolute;
+  left:0;bottom:-6px;
+  width:0;height:2px;
+  background:var(--green);
+  transition:.3s;
+}
+nav a:hover{color:var(--white)}
+nav a:hover::after{width:100%}
+
+/* Social Icons */
+.socials{
+  display:flex;
+  gap:18px;
+}
+
+.socials a{
+  font-size:18px;
+  color:var(--muted);
+  transition:color .3s ease, transform .3s ease, text-shadow .3s ease;
+}
+
+.socials a:hover{
+  color:var(--green);
+  transform:translateY(-2px);
+  text-shadow:0 0 12px rgba(34,160,6,.45);
+}
+
+/* تأكيد أن الأيقونة ترث اللون */
+.socials i{
+  pointer-events:none;
+}
+
+.main-nav {
+  display: flex;
+  gap: 32px;
+  align-items: center;
+}
+
+.main-nav a {
+  text-decoration: none;
+  color: #fff;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  font-size: 14px;
+  position: relative;
+}
+
+.dropdown {
+  position: relative;
+}
+
+.dropbtn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.arrow {
+  font-size: 11px;
+  transition: transform 0.3s ease;
+}
+
+.dropdown-content {
+  position: absolute;
+  top: 140%;
+  left: 0;
+  background: rgba(0, 0, 0, 0.85);
+  backdrop-filter: blur(8px);
+  min-width: 260px;
+  padding: 12px 0;
+  display: none;
+  flex-direction: column;
+  border-radius: 8px;
+  box-shadow: 0 15px 40px rgba(0,0,0,0.6);
+  z-index: 999;
+}
+
+.dropdown-content a {
+  padding: 12px 24px;
+  font-size: 13px;
+  letter-spacing: 0.06em;
+}
+
+.dropdown-content a:hover {
+  background: rgba(255,255,255,0.08);
+}
+
+.dropdown:hover .dropdown-content {
+  display: flex;
+}
+
+.dropdown:hover .arrow {
+  transform: rotate(180deg);
+}
+
+/* Active link */
+.main-nav a.active {
+  color: #fff;
+}
+
+/* خط سفلي سينمائي */
+.main-nav a.active::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -6px;
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(90deg, #ffffff, rgba(255,255,255,0.3));
+}
+
+/* Active داخل الدروب داون */
+.dropdown-content a.active {
+  background: rgba(255,255,255,0.12);
+}
+
+/* لما SERVICES تكون Active يلف السهم */
+.dropbtn.active .arrow {
+  transform: rotate(180deg);
+}
+
+/* ================= GLOBAL ================= */
+section{
+  padding:140px 10%;
+  position:relative;
+}
+
+h1{
+  font-size:clamp(3rem,6vw,5rem);
+  font-weight:500;
+}
+
+h2{
+  font-size:clamp(2.2rem,4vw,3.2rem);
+  font-weight:500;
+  margin-bottom:32px;
+}
+
+p{
+  color:var(--muted);
+  line-height:1.7;
+  font-size:1.05rem;
+}
+
+/* ================= HERO ================= */
+#hero{
+  height:100vh;
+  padding-top:90px;
+  display:flex;
+  align-items:flex-end;
+  background:url("imgs/bannerindx.png") center/cover no-repeat;
+}
+
+#hero::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:linear-gradient(to top,rgba(0,0,0,.85),rgba(0,0,0,.2));
+}
+
+.hero-content{
+  position:relative;
+  padding-bottom:2%;
+  max-width:900px;
+}
+
+.hero-content span{
+  display:block;
+  margin-top:22px;
+  letter-spacing:3px;
+  font-size:.9rem;
+  color:var(--green);
+}
+
+/* ================= INTRO ================= */
+#intro{text-align:center}
+#intro p{
+  margin:0 auto;
+  max-width:900px;
+  font-size:1.2rem;
+}
+
+/* ================= TYPES ================= */
+.types{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:80px;
+  margin-top:80px;
+}
+.type{
+  border-left:3px solid var(--green);
+  padding-left:24px;
+}
+
+/* ================= WORKS ================= */
+#works{background:var(--black-soft)}
+.work-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:40px;
+}
+.work{
+  position:relative;
+  overflow:hidden;
+}
+.work img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  filter:brightness(.75);
+  transition:.6s ease;
+}
+.work:hover img{
+  transform:scale(1.05);
+  filter:brightness(1);
+}
+.work span{
+  position:absolute;
+  bottom:22px;
+  left:22px;
+  font-size:.9rem;
+  letter-spacing:1px;
+}
+.work{
+  position:relative;
+  overflow:hidden;
+  perspective:1200px;
+}
+
+.work::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:linear-gradient(
+    120deg,
+    rgba(255,255,255,.08),
+    rgba(255,255,255,0) 40%
+  );
+  opacity:0;
+  transition:opacity .6s ease;
+  pointer-events:none;
+}
+
+.work:hover::after{
+  opacity:1;
+}
+
+.work img{
+  will-change:transform, filter;
+  transition:filter .6s ease;
+}
+/* ================= WHY ================= */
+#why p{max-width:none}
+
+/* ================= CTA ================= */
+#cta{text-align:center}
+#cta a{
+  display:inline-block;
+  margin-top:40px;
+  padding:16px 44px;
+  border:1px solid var(--green);
+  color:var(--green);
+  letter-spacing:2px;
+  font-size:.8rem;
+  transition:.3s;
+}
+#cta a:hover{background:var(--green);color:#000}
+
+/* ================= CLIENTS ================= */
+.logos{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(140px,1fr));
+  gap:50px;
+}
+.logos img{
+  width:100%;
+  max-width:140px;
+  margin:auto;
+  filter:brightness(0) invert(1);
+  opacity:.4;
+}
+
+/* ================= FOOTER ================= */
+footer{
+  padding:80px 10%;
+  border-top:1px solid rgba(255,255,255,.08);
+  font-size:.85rem;
+  color:var(--muted);
+}
+.footer-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:40px;
+}
+.footer-grid a:hover{color:var(--green)}
+.work img{
+  opacity:0;
+  transition:opacity .8s ease, filter .8s ease;
+}
+.work.loaded img{
+  opacity:1;
+}
+.work{
+  background:#050505;
+}
+
+.work img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  opacity:1;
+  transform:scale(1);
+  transition:transform .6s ease;
+}
+/* ================= SERVICES ================= */
+
+#services{
+  padding:140px 10%;
+  background:#0a0a0a;
+  position:relative;
+}
+
+.services-head{
+  max-width:760px;
+  margin-bottom:100px;
+}
+
+.services-head h2{
+  font-size:clamp(2.4rem,4vw,3.2rem);
+  font-weight:500;
+}
+
+.services-head p{
+  margin-top:24px;
+  color:#9a9a9a;
+  line-height:1.7;
+  font-size:1.05rem;
+}
+
+/* Grid */
+.services-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:48px;
+}
+
+/* Card */
+.service-card{
+  position:relative;
+  height:460px;
+  overflow:hidden;
+  background:#050505;
+  cursor:pointer;
+  perspective:1200px;
+}
+
+.service-bg,
+.service-bg img{
+  position:absolute;
+  inset:0;
+}
+
+.service-bg img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  filter:brightness(.6);
+  transition:filter .8s ease;
+  will-change:transform;
+}
+
+/* Overlay */
+.service-card::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:linear-gradient(
+    to top,
+    rgba(0,0,0,.85),
+    rgba(0,0,0,.15)
+  );
+  z-index:1;
+}
+
+/* Content */
+.service-content{
+  position:absolute;
+  bottom:36px;
+  left:36px;
+  right:36px;
+  z-index:2;
+}
+
+.service-content h3{
+  font-size:1.55rem;
+  font-weight:500;
+}
+
+.service-content span{
+  display:block;
+  margin-top:14px;
+  font-size:.85rem;
+  color:#9a9a9a;
+  line-height:1.6;
+  letter-spacing:.4px;
+}
+
+/* Hover visual */
+.service-card:hover .service-bg img{
+  filter:brightness(1);
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">
+    <img src="https://res.cloudinary.com/dcbxuax2c/image/upload/v1770857068/Untitled_design_-_2026-02-12T034355.563_imo36h.png">
+  </div>
+
+<nav class="main-nav">
+  <a href="index.html">HOME</a>
+  <a href="about-us.html">ABOUT</a>
+
+  <div class="dropdown">
+    <a href="Services.html" class="dropbtn">
+      SERVICES <span class="arrow">▾</span>
+    </a>
+    <div class="dropdown-content">
+      <a href="service-advertising.html">Cinematic Advertising</a>
+      <a href="service-film.html">Film & Artistic Production</a>
+      <a href="service-technical.html">AI & Technical Production</a>
+    </div>
+  </div>
+
+  <a href="Media.html">MEDIA</a>
+  <a href="cta.html">CONTACT</a>
+</nav>
+
+<div class="socials">
+  <!-- YouTube -->
+  <a href="https://www.youtube.com/@zerogravity" target="_blank" aria-label="YouTube">
+    <i class="fa-brands fa-youtube"></i>
+  </a>
+
+  <!-- Email -->
+  <a href="mailto:info@zerogravityjo.com" aria-label="Email">
+    <i class="fa-regular fa-envelope"></i>
+  </a>
+
+  <!-- LinkedIn -->
+  <a href="https://www.linkedin.com/company/zerogravity" target="_blank" aria-label="LinkedIn">
+    <i class="fa-brands fa-linkedin-in"></i>
+  </a>
+</div>
+</header>
+
+<section id="hero">
+  <div class="hero-content">
+    <h1>Cinematic stories<br>crafted with intention.</h1>
+    <span>ART · CINEMA · TECHNOLOGY</span>
+  </div>
+</section>
+
+<section id="intro">
+  <h2>Zero Gravity Productions</h2>
+  <p>
+    Zero Gravity is a creative production company specialized in producing
+    cinematic films, TV commercials, documentaries, TV shows, and music videos.
+    For nearly 15 years, we have delivered sophisticated, high-quality content
+    with exceptional production standards.
+  </p>
+
+  <div class="types">
+    <div class="type">
+      <h3>Cinematic</h3>
+      <p>Films, documentaries, emotionally driven narratives.</p>
+    </div>
+    <div class="type">
+      <h3>Advertising</h3>
+      <p>High-end TV commercials and branded storytelling.</p>
+    </div>
+    <div class="type">
+      <h3>Intelligent Visuals</h3>
+      <p>Advanced post-production and future-ready pipelines.</p>
+    </div>
+  </div>
+</section>
+
+<section id="services">
+
+  <div class="services-head">
+    <h2>Our Services</h2>
+    <p>
+      Zero Gravity Productions delivers comprehensive film and media services,
+      combining cinematic storytelling, technical expertise, and high production standards.
+    </p>
+  </div>
+
+  <div class="services-grid">
+
+    <!-- Service 1 -->
+    <div class="service-card">
+      <div class="service-bg">
+        <img src="https://images.pexels.com/photos/2873486/pexels-photo-2873486.jpeg?auto=compress&cs=tinysrgb&w=1600" loading="lazy" decoding="async">
+      </div>
+      <div class="service-content">
+        <h3>Cinematic Advertising Production</h3>
+        <span>
+          TV commercials · Branding campaigns · Content marketing ·
+          Audio production for advertising
+        </span>
+      </div>
+    </div>
+
+    <!-- Service 2 -->
+    <div class="service-card">
+      <div class="service-bg">
+        <img src="https://images.pexels.com/photos/3062545/pexels-photo-3062545.jpeg?auto=compress&cs=tinysrgb&w=1600" loading="lazy" decoding="async">
+      </div>
+      <div class="service-content">
+        <h3>Film & Artistic Production</h3>
+        <span>
+          Documentaries · Short films · TV shows · Music videos ·
+          Visual storytelling projects
+        </span>
+      </div>
+    </div>
+
+    <!-- Service 3 -->
+    <div class="service-card">
+      <div class="service-bg">
+        <img src="https://images.pexels.com/photos/2510428/pexels-photo-2510428.jpeg?auto=compress&cs=tinysrgb&w=1600" loading="lazy" decoding="async">
+      </div>
+      <div class="service-content">
+        <h3>Technical & Post-Production Services</h3>
+        <span>
+          Film & video production · Post-production · Video editing ·
+          Visual effects · Color correction · 2D & 3D animation · Motion graphics
+        </span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+<section id="works">
+  <h2>Selected Works</h2>
+  <div class="work-grid">
+
+    <div class="work">
+      <img 
+        src="https://images.pexels.com/photos/2873486/pexels-photo-2873486.jpeg?auto=compress&cs=tinysrgb&w=1600"
+        loading="eager"
+        decoding="async"
+        fetchpriority="high"
+      >
+      <span>UNICEF · Human Story</span>
+    </div>
+
+    <div class="work">
+      <img 
+        src="https://images.pexels.com/photos/3062545/pexels-photo-3062545.jpeg?auto=compress&cs=tinysrgb&w=1600"
+        loading="eager"
+        decoding="async"
+        fetchpriority="high"
+      >
+      <span>GWM · TV Commercial</span>
+    </div>
+
+    <div class="work">
+      <img 
+        src="https://images.pexels.com/photos/2510428/pexels-photo-2510428.jpeg?auto=compress&cs=tinysrgb&w=1600"
+        loading="eager"
+        decoding="async"
+        fetchpriority="high"
+      >
+      <span>ABC Bank · Brand Film</span>
+    </div>
+
+  </div>
+</section>
+
+<section id="why">
+  <h2>Why Us?</h2>
+  <p>
+    For over 15 years, Zero Gravity has been a trusted creative partner for
+    international organizations, government institutions, and global brands.
+    We combine visual creativity, cinematic storytelling, and advanced production
+    technology to deliver meaningful, emotionally resonant content with the
+    highest standards of quality.
+  </p>
+</section>
+
+<section id="cta">
+  <h2>Let’s create something cinematic.</h2>
+  <a href="cta.html">CONNECT</a>
+</section>
+
+<section>
+  <h2>Trusted By</h2>
+  <div class="logos">
+    <img src="https://res.cloudinary.com/dcbxuax2c/image/upload/v1771034112/20_dpe9sz.png">
+    <img src="https://res.cloudinary.com/dcbxuax2c/image/upload/v1771034113/24_h608i7.png">
+    <img src="https://res.cloudinary.com/dcbxuax2c/image/upload/v1771034113/23_rdts2b.png">
+    <img src="https://res.cloudinary.com/dcbxuax2c/image/upload/v1771034113/22_qfps47.png">
+    <img src="https://res.cloudinary.com/dcbxuax2c/image/upload/v1771034114/26_bhcsk0.png">
+    <img src="https://res.cloudinary.com/dcbxuax2c/image/upload/v1771034114/25_pgforp.png">
+    <img src="https://res.cloudinary.com/dcbxuax2c/image/upload/v1771034112/21_etwz3t.png">
+    <img src="https://res.cloudinary.com/dcbxuax2c/image/upload/v1771034112/16_qlawkc.png">
+    <img src="https://res.cloudinary.com/dcbxuax2c/image/upload/v1771034111/10_asftm8.png">
+    <img src="https://res.cloudinary.com/dcbxuax2c/image/upload/v1771034111/27_hnm9yi.png">
+    <img src="https://res.cloudinary.com/dcbxuax2c/image/upload/v1771034111/13_od5k7w.png">
+    <img src="https://res.cloudinary.com/dcbxuax2c/image/upload/v1771034111/11_j6gygq.png">
+    <img src="https://res.cloudinary.com/dcbxuax2c/image/upload/v1771034111/12_slngjl.png">
+    <img src="https://res.cloudinary.com/dcbxuax2c/image/upload/v1771034111/17_pj44ok.png">
+  </div>
+</section>
+
+<footer>
+  <div class="footer-grid">
+    <div>
+      <strong>Zero Gravity Productions</strong>
+      <div>www.zerogravityjo.com</div>
+    </div>
+    <div>
+      <a href="tel:+962799980898">+962 79 99 80 898</a>
+      <a href="tel:+962792993170">+962 79 29 93 170</a>
+    </div>
+    <div>
+      <a href="mailto:info@zerogravityjo.com">info@zerogravityjo.com</a>
+    </div>
+  </div>
+</footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+<script>
+if ('scrollRestoration' in history) history.scrollRestoration = 'manual'
+</script>
+<script>
+if ('scrollRestoration' in history) history.scrollRestoration = 'manual'
+
+window.addEventListener("load",()=>{
+
+/* ================= INTRO LOCK ================= */
+document.body.classList.add("intro-lock")
+window.scrollTo(0,0)
+
+gsap.registerPlugin(ScrollTrigger)
+
+/* ================= MENU INTRO ================= */
+gsap.set("header",{y:-120,opacity:0,filter:"blur(12px)"})
+gsap.set("nav a",{y:40,opacity:0})
+gsap.set(".socials a",{scale:0,opacity:0})
+
+gsap.to("header",{y:0,opacity:1,filter:"blur(0)",duration:2,ease:"expo.out"})
+gsap.to("nav a",{y:0,opacity:1,stagger:.18,duration:1.6,delay:.6,ease:"power4.out"})
+gsap.to(".socials a",{scale:1,opacity:1,stagger:.12,duration:1.2,delay:1,ease:"back.out(2)"})
+
+/* ================= HERO ================= */
+gsap.from("#hero h1",{y:260,opacity:0,scale:1.15,filter:"blur(18px)",duration:3,ease:"expo.out"})
+gsap.from("#hero span",{y:140,opacity:0,letterSpacing:"14px",duration:2.4,delay:.9,ease:"power4.out"})
+
+/* ================= RELEASE SCROLL ================= */
+gsap.delayedCall(3,()=>{
+  document.body.classList.remove("intro-lock")
+  ScrollTrigger.refresh(true)
+})
+
+/* ================= HERO PARALLAX ================= */
+gsap.to("#hero",{
+  backgroundPosition:"50% 8%",
+  scrollTrigger:{
+    trigger:"#hero",
+    start:"top top",
+    end:"bottom top",
+    scrub:1
+  }
+})
+
+/* ================= SECTIONS REVEAL ================= */
+document.querySelectorAll("section").forEach(sec=>{
+  gsap.from(sec,{
+    y:160,
+    opacity:0,
+    filter:"blur(14px)",
+    duration:2,
+    ease:"power4.out",
+    scrollTrigger:{trigger:sec,start:"top 85%"}
+  })
+})
+
+/* ================= WORKS (CINEMATIC CORE) ================= */
+document.querySelectorAll(".work").forEach(work=>{
+  const img = work.querySelector("img")
+  const label = work.querySelector("span")
+
+  work.style.cursor="pointer"
+  if(label) label.style.pointerEvents="none"
+
+  gsap.from(work,{
+    y:120,
+    opacity:0,
+    duration:1.4,
+    ease:"expo.out",
+    scrollTrigger:{trigger:work,start:"top 85%"}
+  })
+
+  let raf=null, mx=0, my=0
+
+  work.addEventListener("mouseenter",()=>{
+    gsap.to(img,{
+      scale:1.14,
+      filter:"brightness(1.1) contrast(1.1)",
+      duration:.8,
+      ease:"expo.out"
+    })
+  })
+
+  work.addEventListener("mousemove",e=>{
+    const r=work.getBoundingClientRect()
+    mx=(e.clientX-r.left-r.width/2)/r.width
+    my=(e.clientY-r.top-r.height/2)/r.height
+
+    if(!raf){
+      raf=requestAnimationFrame(()=>{
+        gsap.to(img,{
+          x:mx*42,
+          y:my*42,
+          rotateY:mx*18,
+          rotateX:-my*18,
+          transformPerspective:1200,
+          duration:.5,
+          ease:"power3.out"
+        })
+        raf=null
+      })
+    }
+  })
+
+  work.addEventListener("mouseleave",()=>{
+    gsap.to(img,{
+      x:0,y:0,
+      rotateX:0,rotateY:0,
+      scale:1,
+      filter:"brightness(1)",
+      duration:1.1,
+      ease:"expo.out"
+    })
+  })
+
+  work.addEventListener("click",()=>{
+    const src = img.getAttribute("src")
+    if(src) window.open(src,"_blank")
+  })
+
+  /* subtle breathing */
+  gsap.to(img,{
+    scale:1.03,
+    duration:4.5,
+    repeat:-1,
+    yoyo:true,
+    ease:"sine.inOut"
+  })
+})
+
+/* ================= GLOBAL HOVER (SOFT) ================= */
+document.querySelectorAll("a,.type,.logos img,h1,h2,p").forEach(el=>{
+  let r
+  el.addEventListener("mouseenter",()=>{
+    r=el.getBoundingClientRect()
+    gsap.to(el,{scale:1.04,duration:.4,ease:"power2.out"})
+  })
+  el.addEventListener("mousemove",e=>{
+    const x=(e.clientX-r.left-r.width/2)/14
+    const y=(e.clientY-r.top-r.height/2)/14
+    gsap.to(el,{
+      x,y,
+      rotateY:x/5,
+      rotateX:-y/5,
+      duration:.3,
+      ease:"power2.out"
+    })
+  })
+  el.addEventListener("mouseleave",()=>{
+    gsap.to(el,{
+      x:0,y:0,
+      scale:1,
+      rotateX:0,rotateY:0,
+      duration:.6,
+      ease:"power3.out"
+    })
+  })
+})
+
+/* ================= CTA ================= */
+gsap.to("#cta a",{
+  scale:1.12,
+  repeat:-1,
+  yoyo:true,
+  duration:1.4,
+  ease:"sine.inOut"
+})
+
+/* ================= FOOTER ================= */
+gsap.from("footer",{
+  y:120,
+  opacity:0,
+  duration:1.6,
+  ease:"expo.out",
+  scrollTrigger:{trigger:"footer",start:"top 90%"}
+})
+
+/* ================= CINEMATIC VIGNETTE ================= */
+const vignette=document.createElement("div")
+vignette.style.cssText=`
+position:fixed;
+inset:0;
+pointer-events:none;
+z-index:999;
+background:radial-gradient(circle at center,
+rgba(0,0,0,0) 40%,
+rgba(0,0,0,.65) 88%);
+`
+document.body.appendChild(vignette)
+
+})
+</script>
+<script>
+/* ================= PERFORMANCE BOOST ================= */
+
+// 1️⃣ requestAnimationFrame throttle (mouse / scroll)
+let ticking = false
+function rafThrottle(fn){
+  return function(...args){
+    if(!ticking){
+      requestAnimationFrame(()=>{
+        fn.apply(this,args)
+        ticking=false
+      })
+      ticking=true
+    }
+  }
+}
+
+// 2️⃣ Passive listeners (prevent scroll lag)
+try{
+  window.addEventListener("touchstart",()=>{}, {passive:true})
+  window.addEventListener("touchmove",()=>{}, {passive:true})
+  window.addEventListener("wheel",()=>{}, {passive:true})
+}catch(e){}
+
+// 3️⃣ Reduce repaint / reflow on resize
+let resizeTimeout
+window.addEventListener("resize",()=>{
+  clearTimeout(resizeTimeout)
+  resizeTimeout=setTimeout(()=>{
+    if(window.ScrollTrigger){
+      ScrollTrigger.refresh()
+    }
+  },300)
+})
+
+// 4️⃣ GPU acceleration for animated elements
+document.querySelectorAll("img, section, header, .work").forEach(el=>{
+  el.style.willChange="transform"
+})
+
+// 5️⃣ Disable heavy effects on low-end devices
+if(
+  navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 4 ||
+  window.matchMedia("(prefers-reduced-motion: reduce)").matches
+){
+  document.documentElement.classList.add("low-power")
+}
+
+// 6️⃣ Kill animations when tab inactive (huge boost)
+document.addEventListener("visibilitychange",()=>{
+  if(document.hidden){
+    gsap.globalTimeline.pause()
+  }else{
+    gsap.globalTimeline.resume()
+  }
+})
+
+// 7️⃣ Force smooth scroll restore
+window.addEventListener("load",()=>{
+  window.scrollTo({top:0,left:0,behavior:"auto"})
+})
+
+// 8️⃣ Image decode priority (smooth reveal)
+document.querySelectorAll("img").forEach(img=>{
+  if(img.decode){
+    img.decode().catch(()=>{})
+  }
+})
+document.querySelectorAll('.service-card')[0].onclick = () => location.href='service-advertising.html'
+document.querySelectorAll('.service-card')[1].onclick = () => location.href='service-film.html'
+document.querySelectorAll('.service-card')[2].onclick = () => location.href='service-technical.html'
+</script>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+  const path = window.location.pathname;
+  const page = decodeURIComponent(path.substring(path.lastIndexOf("/") + 1));
+
+  document.querySelectorAll(".main-nav a").forEach(link => {
+    const href = link.getAttribute("href");
+
+    // Home
+    if ((page === "" || page === "index.html") && href === "index.html") {
+      link.classList.add("active");
+    }
+
+    // صفحات عادية
+    if (href === page) {
+      link.classList.add("active");
+    }
+  });
+
+  // Services main page
+  if (page === "Services.html") {
+    const servicesBtn = document.querySelector(".dropbtn");
+    if (servicesBtn) servicesBtn.classList.add("active");
+  }
+
+  // Service detail pages
+  if (page.startsWith("service-")) {
+    const servicesBtn = document.querySelector(".dropbtn");
+    if (servicesBtn) servicesBtn.classList.add("active");
+
+    document.querySelectorAll(".dropdown-content a").forEach(link => {
+      if (link.getAttribute("href") === page) {
+        link.classList.add("active");
+      }
+    });
+  }
+
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Media – Zero Gravity Productions</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+
+<style>
+:root{
+  --black:#0a0a0a;
+  --white:#fff;
+  --green:#22A006;
+  --muted:#9a9a9a;
+  --soft:rgba(255,255,255,.08);
+}
+
+*{margin:0;padding:0;box-sizing:border-box}
+
+html,body{
+  background:var(--black);
+  color:var(--white);
+  font-family:'Inter',sans-serif;
+  overflow-x:hidden;
+  cursor:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPSczMicgaGVpZ2h0PSczMicgdmlld0JveD0nMCAwIDMyIDMyJz48cGF0aCBmaWxsPScjMjJBMDA2JyBkPSdNNCAyIEw0IDI2IEwxMCAyMCBMMTQgMzAgTDE4IDI4IEwxNCAxOCBMMjIgMTggWicvPjwvc3ZnPg==") 4 4, auto;
+}
+
+/* grain */
+body::after{
+  content:"";
+  position:fixed;
+  inset:0;
+  background:url("https://grainy-gradients.vercel.app/noise.svg");
+  opacity:.07;
+  pointer-events:none;
+  z-index:999;
+}
+
+/* ================= HEADER ================= */
+header{
+  position:fixed;
+  top:0;left:0;
+  width:100%;
+  height:90px;
+  padding:0 10%;
+  display:grid;
+  grid-template-columns:auto 1fr auto;
+  align-items:center;
+  background:linear-gradient(to bottom,rgba(0,0,0,.7),transparent);
+  z-index:1000;
+}
+
+.logo img{height:80px}
+
+nav{
+  display:flex;
+  justify-content:center;
+  gap:48px;
+}
+nav a{
+  font-size:.8rem;
+  letter-spacing:2px;
+  color:var(--muted);
+  text-decoration:none;
+  position:relative;
+}
+nav a::after{
+  content:"";
+  position:absolute;
+  left:0;bottom:-6px;
+  width:0;height:2px;
+  background:var(--green);
+  transition:.3s;
+}
+nav a:hover{color:#fff}
+nav a:hover::after{width:100%}
+
+.socials{
+  display:flex;
+  gap:18px;
+}
+
+.socials a{
+  font-size:18px;
+  color:var(--muted);
+  transition:color .3s ease, transform .3s ease, text-shadow .3s ease;
+}
+
+.socials a:hover{
+  color:var(--green);
+  transform:translateY(-2px);
+  text-shadow:0 0 12px rgba(34,160,6,.45);
+}
+
+/* تأكيد أن الأيقونة ترث اللون */
+.socials i{
+  pointer-events:none;
+}
+
+.main-nav {
+  display: flex;
+  gap: 32px;
+  align-items: center;
+}
+
+.main-nav a {
+  text-decoration: none;
+  color: #fff;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  font-size: 14px;
+  position: relative;
+}
+
+.dropdown {
+  position: relative;
+}
+
+.dropbtn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.arrow {
+  font-size: 11px;
+  transition: transform 0.3s ease;
+}
+
+.dropdown-content {
+  position: absolute;
+  top: 140%;
+  left: 0;
+  background: rgba(0, 0, 0, 0.85);
+  backdrop-filter: blur(8px);
+  min-width: 260px;
+  padding: 12px 0;
+  display: none;
+  flex-direction: column;
+  border-radius: 8px;
+  box-shadow: 0 15px 40px rgba(0,0,0,0.6);
+  z-index: 999;
+}
+
+.dropdown-content a {
+  padding: 12px 24px;
+  font-size: 13px;
+  letter-spacing: 0.06em;
+}
+
+.dropdown-content a:hover {
+  background: rgba(255,255,255,0.08);
+}
+
+.dropdown:hover .dropdown-content {
+  display: flex;
+}
+
+.dropdown:hover .arrow {
+  transform: rotate(180deg);
+}
+
+/* Active link */
+.main-nav a.active {
+  color: #fff;
+}
+
+/* خط سفلي سينمائي */
+.main-nav a.active::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -6px;
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(90deg, #ffffff, rgba(255,255,255,0.3));
+}
+
+/* Active داخل الدروب داون */
+.dropdown-content a.active {
+  background: rgba(255,255,255,0.12);
+}
+
+/* لما SERVICES تكون Active يلف السهم */
+.dropbtn.active .arrow {
+  transform: rotate(180deg);
+}
+
+/* ================= HERO ================= */
+#hero{
+  height:100vh;
+  padding-top:90px;
+  display:flex;
+  align-items:flex-end;
+  background:radial-gradient(circle at center,rgba(34,160,6,.22),transparent 65%);
+}
+.hero-content{
+  padding:0 10% 8%;
+  max-width:900px;
+}
+.hero-content h1{
+  font-size:clamp(3rem,6vw,4.8rem);
+  margin-bottom:20px;
+}
+.hero-content p{
+  color:var(--muted);
+  font-size:1.1rem;
+}
+
+/* ================= GLOBAL ================= */
+section{
+  padding:140px 10%;
+  max-width:1600px;
+  margin:auto;
+}
+
+h2{
+  font-size:clamp(2rem,4vw,2.8rem);
+  margin-bottom:12px;
+}
+
+.divider{
+  width:120px;
+  height:2px;
+  background:var(--green);
+  margin:26px 0 46px;
+}
+
+/* ================= VIDEO GRID ================= */
+.video-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+  gap:50px;
+}
+
+.video-card{
+  opacity:0;
+  transform:translateY(80px) scale(.96);
+  filter:blur(14px);
+}
+
+.video-thumb{
+  position:relative;
+  aspect-ratio:16/9;
+  overflow:hidden;
+  border:1px solid var(--soft);
+  cursor:pointer;
+}
+
+.video-thumb img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  filter:brightness(.85);
+  transition:.8s ease;
+}
+
+.video-thumb:hover img{
+  transform:scale(1.08);
+  filter:brightness(1);
+}
+
+.video-thumb::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:linear-gradient(to top,rgba(0,0,0,.75),transparent 65%);
+}
+
+.play{
+  position:absolute;
+  top:50%;left:50%;
+  transform:translate(-50%,-50%);
+  width:70px;height:70px;
+  border-radius:50%;
+  border:1px solid var(--green);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  box-shadow:0 0 40px rgba(34,160,6,.45);
+}
+.play::before{
+  content:"";
+  border-left:18px solid var(--green);
+  border-top:12px solid transparent;
+  border-bottom:12px solid transparent;
+  margin-left:4px;
+}
+
+.video-frame{
+  position:absolute;
+  inset:0;
+  display:none;
+  z-index:5;
+}
+.video-frame iframe{
+  width:100%;
+  height:100%;
+  border:0;
+}
+
+.video-info{
+  margin-top:18px;
+}
+.video-info h3{font-size:1rem;margin-bottom:6px}
+.video-info span{font-size:.85rem;color:var(--muted)}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">
+    <img src="https://res.cloudinary.com/dcbxuax2c/image/upload/v1770857068/Untitled_design_-_2026-02-12T034355.563_imo36h.png">
+  </div>
+
+<nav class="main-nav">
+  <a href="index.html">HOME</a>
+  <a href="about-us.html">ABOUT</a>
+
+  <div class="dropdown">
+    <a href="Services.html" class="dropbtn">
+      SERVICES <span class="arrow">▾</span>
+    </a>
+    <div class="dropdown-content">
+      <a href="service-advertising.html">Cinematic Advertising</a>
+      <a href="service-film.html">Film & Artistic Production</a>
+      <a href="service-technical.html">AI & Technical Production</a>
+    </div>
+  </div>
+
+  <a href="Media.html">MEDIA</a>
+  <a href="cta.html">CONTACT</a>
+</nav>
+<div class="socials">
+  <!-- YouTube -->
+  <a href="https://www.youtube.com/@zerogravity" target="_blank" aria-label="YouTube">
+    <i class="fa-brands fa-youtube"></i>
+  </a>
+
+  <!-- Email -->
+  <a href="mailto:info@zerogravityjo.com" aria-label="Email">
+    <i class="fa-regular fa-envelope"></i>
+  </a>
+
+  <!-- LinkedIn -->
+  <a href="https://www.linkedin.com/company/zerogravity" target="_blank" aria-label="LinkedIn">
+    <i class="fa-brands fa-linkedin-in"></i>
+  </a>
+</div>
+</header>
+
+<section id="hero">
+  <div class="hero-content">
+    <h1>Media Library</h1>
+    <p>
+      A curated collection of cinematic films, short-form content,
+      and experimental AI-driven visuals.
+    </p>
+  </div>
+</section>
+
+<!-- ================= SHOWREELS & FILMS ================= -->
+<section>
+<h2>Showreels & Films</h2>
+<div class="divider"></div>
+<div class="video-grid">
+
+<div class="video-card" data-video="VMHXuTFvs6k"><div class="video-thumb"><img src="https://img.youtube.com/vi/VMHXuTFvs6k/hqdefault.jpg"><div class="play"></div><div class="video-frame"></div></div><div class="video-info"><h3>Cinematic Showreel</h3><span>Brand & Narrative</span></div></div>
+<div class="video-card" data-video="6EL-G-RLkZk"><div class="video-thumb"><img src="https://img.youtube.com/vi/6EL-G-RLkZk/hqdefault.jpg"><div class="play"></div><div class="video-frame"></div></div><div class="video-info"><h3>Brand Film</h3><span>Commercial</span></div></div>
+<div class="video-card" data-video="oaZG_uHrciQ"><div class="video-thumb"><img src="https://img.youtube.com/vi/oaZG_uHrciQ/hqdefault.jpg"><div class="play"></div><div class="video-frame"></div></div><div class="video-info"><h3>Human Story</h3><span>Documentary</span></div></div>
+<div class="video-card" data-video="tpKIPLQyO-8"><div class="video-thumb"><img src="https://img.youtube.com/vi/tpKIPLQyO-8/hqdefault.jpg"><div class="play"></div><div class="video-frame"></div></div><div class="video-info"><h3>TV Commercial</h3><span>Advertising</span></div></div>
+<div class="video-card" data-video="jeX-4hzS7JQ"><div class="video-thumb"><img src="https://img.youtube.com/vi/jeX-4hzS7JQ/hqdefault.jpg"><div class="play"></div><div class="video-frame"></div></div><div class="video-info"><h3>Branded Content</h3><span>Cinematic Campaign</span></div></div>
+<div class="video-card" data-video="HUeY2oF3XNE"><div class="video-thumb"><img src="https://img.youtube.com/vi/HUeY2oF3XNE/hqdefault.jpg"><div class="play"></div><div class="video-frame"></div></div><div class="video-info"><h3>Narrative Film</h3><span>Story-Driven</span></div></div>
+
+</div>
+</section>
+
+<!-- ================= SHORT FORM ================= -->
+<section>
+<h2>Short-form Content</h2>
+<div class="divider"></div>
+<div class="video-grid">
+
+<div class="video-card" data-video="sW4r4Nmeuhc"><div class="video-thumb"><img src="https://img.youtube.com/vi/sW4r4Nmeuhc/hqdefault.jpg"><div class="play"></div><div class="video-frame"></div></div><div class="video-info"><h3>Visual Teaser</h3><span>Short-form</span></div></div>
+<div class="video-card" data-video="z9gKMeIgIHk"><div class="video-thumb"><img src="https://img.youtube.com/vi/z9gKMeIgIHk/hqdefault.jpg"><div class="play"></div><div class="video-frame"></div></div><div class="video-info"><h3>Social Ad</h3><span>Fast Edit</span></div></div>
+<div class="video-card" data-video="WHEyLy3y3CA"><div class="video-thumb"><img src="https://img.youtube.com/vi/WHEyLy3y3CA/hqdefault.jpg"><div class="play"></div><div class="video-frame"></div></div><div class="video-info"><h3>Mood Clip</h3><span>Atmospheric</span></div></div>
+<div class="video-card" data-video="q8Pt_eH7bos"><div class="video-thumb"><img src="https://img.youtube.com/vi/q8Pt_eH7bos/hqdefault.jpg"><div class="play"></div><div class="video-frame"></div></div><div class="video-info"><h3>Visual Beat</h3><span>Micro Story</span></div></div>
+<div class="video-card" data-video="iWEQNlEnUYk"><div class="video-thumb"><img src="https://img.youtube.com/vi/iWEQNlEnUYk/hqdefault.jpg"><div class="play"></div><div class="video-frame"></div></div><div class="video-info"><h3>Promo Cut</h3><span>High Energy</span></div></div>
+<div class="video-card" data-video="hycYHj84Jfo"><div class="video-thumb"><img src="https://img.youtube.com/vi/hycYHj84Jfo/hqdefault.jpg"><div class="play"></div><div class="video-frame"></div></div><div class="video-info"><h3>Micro Narrative</h3><span>Short Story</span></div></div>
+
+</div>
+</section>
+
+<!-- ================= AI ================= -->
+<section>
+<h2>Visual Experiments · AI</h2>
+<div class="divider"></div>
+<div class="video-grid">
+
+<div class="video-card" data-video="uLCAGvW_-0c"><div class="video-thumb"><img src="https://img.youtube.com/vi/uLCAGvW_-0c/hqdefault.jpg"><div class="play"></div><div class="video-frame"></div></div><div class="video-info"><h3>AI Visual Test</h3><span>Experimental</span></div></div>
+<div class="video-card" data-video="zCKuvX4DpFM"><div class="video-thumb"><img src="https://img.youtube.com/vi/zCKuvX4DpFM/hqdefault.jpg"><div class="play"></div><div class="video-frame"></div></div><div class="video-info"><h3>AI Motion Study</h3><span>Generative</span></div></div>
+<div class="video-card" data-video="oeuKqMHjLB4"><div class="video-thumb"><img src="https://img.youtube.com/vi/oeuKqMHjLB4/hqdefault.jpg"><div class="play"></div><div class="video-frame"></div></div><div class="video-info"><h3>Concept Experiment</h3><span>AI Imagery</span></div></div>
+<div class="video-card" data-video="HZPRZttDtTs"><div class="video-thumb"><img src="https://img.youtube.com/vi/HZPRZttDtTs/hqdefault.jpg"><div class="play"></div><div class="video-frame"></div></div><div class="video-info"><h3>Future Visual</h3><span>AI Cinema</span></div></div>
+
+</div>
+</section>
+
+<script>
+gsap.registerPlugin(ScrollTrigger)
+
+/* intro */
+gsap.from("header",{y:-120,opacity:0,filter:"blur(10px)",duration:1.6,ease:"expo.out"})
+gsap.from(".hero-content h1",{y:140,opacity:0,filter:"blur(12px)",duration:2,delay:.4,ease:"expo.out"})
+gsap.from(".hero-content p",{y:80,opacity:0,duration:1.4,delay:1.1,ease:"power3.out"})
+
+/* reveal cards */
+document.querySelectorAll(".video-card").forEach(card=>{
+  gsap.to(card,{
+    opacity:1,y:0,scale:1,filter:"blur(0)",
+    duration:1.4,ease:"power4.out",
+    scrollTrigger:{trigger:card,start:"top 85%",once:true}
+  })
+})
+
+/* play / stop */
+document.querySelectorAll(".video-card").forEach(card=>{
+  const thumb=card.querySelector(".video-thumb")
+  const frame=card.querySelector(".video-frame")
+  const img=thumb.querySelector("img")
+  const play=thumb.querySelector(".play")
+  const id=card.dataset.video
+  let playing=false
+
+  thumb.addEventListener("click",()=>{
+    document.querySelectorAll(".video-frame").forEach(f=>f.innerHTML="")
+    document.querySelectorAll(".video-frame").forEach(f=>f.style.display="none")
+    document.querySelectorAll(".video-thumb img").forEach(i=>i.style.display="block")
+    document.querySelectorAll(".play").forEach(p=>p.style.display="flex")
+
+    if(!playing){
+frame.innerHTML = `
+<iframe 
+  src="https://www.youtube.com/embed/${id}?autoplay=1&controls=1&rel=0&modestbranding=1"
+  allow="autoplay; fullscreen"
+  allowfullscreen>
+</iframe>`;
+      frame.style.display="block"
+      img.style.display="none"
+      play.style.display="none"
+      playing=true
+    }else{
+      playing=false
+    }
+  })
+})
+</script>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+  const path = window.location.pathname;
+  const page = decodeURIComponent(path.substring(path.lastIndexOf("/") + 1));
+
+  document.querySelectorAll(".main-nav a").forEach(link => {
+    const href = link.getAttribute("href");
+
+    // Home
+    if ((page === "" || page === "index.html") && href === "index.html") {
+      link.classList.add("active");
+    }
+
+    // صفحات عادية
+    if (href === page) {
+      link.classList.add("active");
+    }
+  });
+
+  // Services main page
+  if (page === "Services.html") {
+    const servicesBtn = document.querySelector(".dropbtn");
+    if (servicesBtn) servicesBtn.classList.add("active");
+  }
+
+  // Service detail pages
+  if (page.startsWith("service-")) {
+    const servicesBtn = document.querySelector(".dropbtn");
+    if (servicesBtn) servicesBtn.classList.add("active");
+
+    document.querySelectorAll(".dropdown-content a").forEach(link => {
+      if (link.getAttribute("href") === page) {
+        link.classList.add("active");
+      }
+    });
+  }
+
+});
+</script>
+</body>
+</html>

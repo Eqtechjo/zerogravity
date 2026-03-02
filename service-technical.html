@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Services – Zero Gravity Productions</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+
+<style>
+:root{
+  --black:#0a0a0a;
+  --white:#fff;
+  --green:#22A006;
+  --muted:#9a9a9a;
+}
+
+*{margin:0;padding:0;box-sizing:border-box}
+
+html, body{
+  font-family:'Inter',sans-serif;
+  background:var(--black);
+  color:var(--white);
+  overflow-x:hidden;
+  scroll-behavior: smooth;
+  height:100%;
+  cursor:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPSczMicgaGVpZ2h0PSczMicgdmlld0JveD0nMCAwIDMyIDMyJz48cGF0aCBmaWxsPScjMjJBMDA2JyBkPSdNNCAyIEw0IDI2IEwxMCAyMCBMMTQgMzAgTDE4IDI4IEwxNCAxOCBMMjIgMTggWicvPjwvc3ZnPg==") 4 4, auto;
+}
+
+/* HEADER */
+header{
+  position:fixed;
+  top:0; left:0;
+  width:100%;
+  height:90px;
+  padding:0 10%;
+  display:grid;
+  grid-template-columns:auto 1fr auto;
+  align-items:center;
+  z-index:1000;
+  background:linear-gradient(to bottom,rgba(0,0,0,.7),transparent);
+}
+
+.logo img{height:80px}
+
+nav{
+  display:flex;
+  justify-content:center;
+  gap:48px;
+}
+
+nav a{
+  font-size:.8rem;
+  letter-spacing:2px;
+  color:var(--muted);
+  text-decoration:none;
+  position:relative;
+  transition:.3s;
+}
+
+nav a::after{
+  content:"";
+  position:absolute;
+  left:0; bottom:-6px;
+  width:0; height:2px;
+  background:var(--green);
+  transition:.3s;
+}
+
+nav a:hover{
+  color:#fff;
+}
+
+nav a:hover::after{
+  width:100%;
+}
+
+.socials{
+  display:flex;
+  gap:18px;
+}
+
+.socials a{
+  color:var(--muted);
+  font-size:18px;
+  transition:.3s;
+}
+
+.socials a:hover{
+  color:var(--green);
+  transform:translateY(-2px);
+}
+
+.main-nav a {
+  text-decoration: none;
+  color: #fff;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  font-size: 14px;
+  position: relative;
+}
+
+.dropdown {
+  position: relative;
+}
+
+.dropbtn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.arrow {
+  font-size: 11px;
+  transition: transform 0.3s ease;
+}
+
+.dropdown-content {
+  position: absolute;
+  top: 140%;
+  left: 0;
+  background: rgba(0, 0, 0, 0.85);
+  backdrop-filter: blur(8px);
+  min-width: 260px;
+  padding: 12px 0;
+  display: none;
+  flex-direction: column;
+  border-radius: 8px;
+  box-shadow: 0 15px 40px rgba(0,0,0,0.6);
+  z-index: 999;
+}
+
+.dropdown-content a {
+  padding: 12px 24px;
+  font-size: 13px;
+  letter-spacing: 0.06em;
+}
+
+.dropdown-content a:hover {
+  background: rgba(255,255,255,0.08);
+}
+
+.dropdown:hover .dropdown-content {
+  display: flex;
+}
+
+.dropdown:hover .arrow {
+  transform: rotate(180deg);
+}
+
+/* Active link */
+.main-nav a.active {
+  color: #fff;
+}
+
+/* خط سفلي سينمائي */
+.main-nav a.active::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -6px;
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(90deg, #ffffff, rgba(255,255,255,0.3));
+}
+
+/* Active داخل الدروب داون */
+.dropdown-content a.active {
+  background: rgba(255,255,255,0.12);
+}
+
+/* لما SERVICES تكون Active يلف السهم */
+.dropbtn.active .arrow {
+  transform: rotate(180deg);
+}
+
+.main-nav {
+  display: flex;
+  gap: 32px;
+  align-items: center;
+}
+
+.main-nav a {
+  text-decoration: none;
+  color: #fff;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  font-size: 14px;
+  position: relative;
+}
+
+.dropdown {
+  position: relative;
+}
+
+.dropbtn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.arrow {
+  font-size: 11px;
+  transition: transform 0.3s ease;
+}
+
+.dropdown-content {
+  position: absolute;
+  top: 140%;
+  left: 0;
+  background: rgba(0, 0, 0, 0.85);
+  backdrop-filter: blur(8px);
+  min-width: 260px;
+  padding: 12px 0;
+  display: none;
+  flex-direction: column;
+  border-radius: 8px;
+  box-shadow: 0 15px 40px rgba(0,0,0,0.6);
+  z-index: 999;
+}
+
+.dropdown-content a {
+  padding: 12px 24px;
+  font-size: 13px;
+  letter-spacing: 0.06em;
+}
+
+.dropdown-content a:hover {
+  background: rgba(255,255,255,0.08);
+}
+
+.dropdown:hover .dropdown-content {
+  display: flex;
+}
+
+.dropdown:hover .arrow {
+  transform: rotate(180deg);
+}
+
+/* Active link */
+.main-nav a.active {
+  color: #fff;
+}
+
+/* خط سفلي سينمائي */
+.main-nav a.active::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -6px;
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(90deg, #ffffff, rgba(255,255,255,0.3));
+}
+
+/* Active داخل الدروب داون */
+.dropdown-content a.active {
+  background: rgba(255,255,255,0.12);
+}
+
+/* لما SERVICES تكون Active يلف السهم */
+.dropbtn.active .arrow {
+  transform: rotate(180deg);
+}
+/* HERO */
+.service-hero{
+  height:100svh; /* كامل الشاشة */
+  display:flex;
+  align-items:flex-end;
+  padding:0 10% 120px 10%; /* padding bottom لإظهار النص أسفل */
+  background-image:url("https://images.pexels.com/photos/2510428/pexels-photo-2510428.jpeg?auto=compress&cs=tinysrgb&w=2000");
+  background-size:cover;
+  background-position:center;
+  position:relative;
+}
+
+.service-hero-overlay{
+  position:absolute;
+  inset:0;
+  background:linear-gradient(to top, rgba(0,0,0,0.5), rgba(0,0,0,0)); /* خفيف لإظهار البانر */
+}
+
+.service-hero-content{
+  position:relative;
+  z-index:2;
+  max-width:900px;
+  opacity:0;
+  transform:translateY(80px);
+}
+
+.service-kicker{
+  display:block;
+  color:var(--green);
+  margin-bottom:18px;
+  letter-spacing:3px;
+  font-size:.8rem;
+  opacity:0;
+}
+
+.service-hero h1{
+  font-size:clamp(3rem,6vw,4.8rem);
+  font-weight:500;
+  opacity:0;
+}
+
+.service-hero p{
+  color:var(--muted);
+  margin-top:26px;
+  max-width:720px;
+  line-height:1.7;
+  font-size:1rem;
+  opacity:0;
+}
+
+/* CONTENT SECTIONS */
+section{
+  padding:120px 10%;
+  opacity:0;
+  transform:translateY(50px);
+}
+
+h2{
+  font-size:clamp(2rem,4vw,3rem);
+  font-weight:500;
+  margin-bottom:28px;
+}
+
+p{
+  color:var(--muted);
+  line-height:1.8;
+  max-width:900px;
+}
+
+/* APPROACH LIST */
+.service-approach ul{
+  list-style:none;
+}
+
+.service-approach li{
+  padding-left:28px;
+  position:relative;
+  margin-bottom:18px;
+  color:var(--muted);
+}
+
+.service-approach li::before{
+  content:"";
+  position:absolute;
+  left:0;
+  top:8px;
+  width:8px;
+  height:8px;
+  background:var(--green);
+  border-radius:50%;
+}
+
+/* EXAMPLES GRID */
+.examples-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+  gap:24px;
+}
+
+.example-card{
+  position:relative;
+  aspect-ratio:16/9;
+  overflow:hidden;
+  background:#050505;
+  perspective:1200px;
+}
+
+.example-card img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  filter:brightness(.75);
+  transition:.3s;
+  will-change:transform;
+}
+
+.example-card span{
+  position:absolute;
+  bottom:16px;
+  left:16px;
+  font-size:.85rem;
+  color:#fff;
+  letter-spacing:1px;
+}
+/* خليه للأقسام العادية */
+section:not(.service-hero){
+  padding:120px 10%;
+  opacity:0;
+  transform:translateY(50px);
+}
+
+/* الهيرو لازم يكون ظاهر */
+.service-hero{
+  opacity:1;
+  transform:none;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">
+    <img src="https://res.cloudinary.com/dcbxuax2c/image/upload/v1770857068/Untitled_design_-_2026-02-12T034355.563_imo36h.png">
+  </div>
+
+<nav class="main-nav">
+  <a href="index.html">HOME</a>
+  <a href="about-us.html">ABOUT</a>
+
+  <div class="dropdown">
+    <a href="Services.html" class="dropbtn">
+      SERVICES <span class="arrow">▾</span>
+    </a>
+    <div class="dropdown-content">
+      <a href="service-advertising.html">Cinematic Advertising</a>
+      <a href="service-film.html">Film & Artistic Production</a>
+      <a href="service-technical.html">AI & Technical Production</a>
+    </div>
+  </div>
+
+  <a href="Media.html">MEDIA</a>
+  <a href="cta.html">CONTACT</a>
+</nav>
+  
+  <div class="socials">
+    <a href="#"><i class="fa-brands fa-youtube"></i></a>
+    <a href="#"><i class="fa-regular fa-envelope"></i></a>
+    <a href="#"><i class="fa-brands fa-linkedin-in"></i></a>
+  </div>
+</header>
+
+<section class="service-hero">
+  <div class="service-hero-overlay"></div>
+  <div class="service-hero-content">
+    <span class="service-kicker">TECHNICAL SERVICES</span>
+    <h1>Technical & Post-Production Services</h1>
+    <p>
+      Comprehensive production and post-production services supporting
+      film, television, and commercial projects with professional workflows.
+    </p>
+  </div>
+</section>
+
+<section class="service-description">
+  <h2>What We Do</h2>
+  <p>
+    Zero Gravity Productions provides full technical production services,
+    covering all stages of the filmmaking process. Our capabilities include
+    film and video production, aerial filming, sound capture, equipment rental,
+    crew management, and location coordination, supported by advanced
+    post-production and animation services.
+  </p>
+</section>
+
+<section class="service-approach">
+  <h2>Creative Approach</h2>
+  <ul>
+    <li>End-to-end production planning and on-set execution</li>
+    <li>Professional post-production including editing, visual effects, and color correction</li>
+    <li>2D and 3D animation, motion graphics, and visual enhancement</li>
+  </ul>
+</section>
+
+<section class="service-examples">
+  <h2>Selected Examples</h2>
+  <div class="examples-grid">
+    <div class="example-card">
+      <img src="https://images.pexels.com/photos/2510428/pexels-photo-2510428.jpeg?auto=compress&cs=tinysrgb&w=1600">
+      <span>Post-Production & Visual Effects</span>
+    </div>
+    <div class="example-card">
+      <img src="https://images.pexels.com/photos/3062545/pexels-photo-3062545.jpeg?auto=compress&cs=tinysrgb&w=1600">
+      <span>Animation & Motion Graphics</span>
+    </div>
+    <div class="example-card">
+      <img src="https://images.pexels.com/photos/3062545/pexels-photo-3062545.jpeg?auto=compress&cs=tinysrgb&w=1600">
+      <span>Film & Video Production</span>
+    </div>
+    <div class="example-card">
+      <img src="https://images.pexels.com/photos/2873486/pexels-photo-2873486.jpeg?auto=compress&cs=tinysrgb&w=1600">
+      <span>Aerial Filming & Location Production</span>
+    </div>
+  </div>
+</section>
+<!-- ================= LETS CREATE CTA ================= -->
+<section class="lets-create">
+  <h2>Let’s create something cinematic.</h2>
+  <button class="lets-create-btn">LET’S CREATE</button>
+</section>
+
+<style>
+/* ================= LETS CREATE CTA ================= */
+.lets-create{
+  padding:140px 10%;
+  text-align:center;
+  background:
+    radial-gradient(circle at center, rgba(34,160,6,.08), transparent 60%);
+}
+
+.lets-create h2{
+  font-size:clamp(2.2rem,4vw,3rem);
+  font-weight:500;
+  margin-bottom:42px;
+  color:#fff;
+}
+
+.lets-create-btn{
+  background:transparent;
+  border:1px solid #22A006;
+  color:#22A006;
+  padding:18px 54px;
+  font-size:.85rem;
+  letter-spacing:3px;
+  cursor:pointer;
+  transition:.4s ease;
+}
+
+.lets-create-btn:hover{
+  background:#22A006;
+  color:#000;
+  box-shadow:0 0 28px rgba(34,160,6,.45);
+  transform:translateY(-2px);
+}
+</style>
+
+<script>
+/* ================= LETS CREATE ACTION ================= */
+document.querySelector(".lets-create-btn").addEventListener("click",()=>{
+  // يفتح صفحة التواصل الموحدة
+  window.location.href = "cta.html";
+});
+</script>
+<!-- ================= END ================= -->
+
+
+<script>
+gsap.registerPlugin(ScrollTrigger);
+
+/* HERO animation */
+gsap.to(".service-hero-content",{
+  opacity:1,
+  y:0,
+  duration:1.8,
+  ease:"power3.out"
+});
+gsap.to(".service-kicker",{opacity:1,duration:1.2,delay:0.3});
+gsap.to(".service-hero h1",{opacity:1,duration:1.5,delay:0.5});
+gsap.to(".service-hero p",{opacity:1,duration:1.5,delay:0.7});
+
+/* Scroll fade-in for sections */
+document.querySelectorAll("section:not(.service-hero)").forEach(sec=>{
+  gsap.to(sec,{
+    opacity:1,
+    y:0,
+    duration:1.2,
+    ease:"power2.out",
+    scrollTrigger:{
+      trigger:sec,
+      start:"top 85%",
+      toggleActions:"play none none none"
+    }
+  })
+});
+
+/* Parallax mouse effect on example images */
+document.querySelectorAll(".example-card").forEach(card=>{
+  const img = card.querySelector("img");
+  let raf=null;
+  card.addEventListener("mousemove",e=>{
+    const rect = card.getBoundingClientRect();
+    const x = (e.clientX - rect.left - rect.width/2)/rect.width;
+    const y = (e.clientY - rect.top - rect.height/2)/rect.height;
+    if(!raf){
+      raf=requestAnimationFrame(()=>{
+        gsap.to(img,{x:x*20, y:y*20, rotateY:x*6, rotateX:-y*6, duration:.5, ease:"power3.out"});
+        raf=null;
+      });
+    }
+  });
+  card.addEventListener("mouseleave",()=>{gsap.to(img,{x:0,y:0,rotateX:0,rotateY:0,duration:.6,ease:"power3.out"})});
+  gsap.to(img,{scale:1.025,duration:5,repeat:-1,yoyo:true,ease:"sine.inOut"});
+});
+</script>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+  const path = window.location.pathname;
+  const page = decodeURIComponent(path.substring(path.lastIndexOf("/") + 1));
+
+  document.querySelectorAll(".main-nav a").forEach(link => {
+    const href = link.getAttribute("href");
+
+    // Home
+    if ((page === "" || page === "index.html") && href === "index.html") {
+      link.classList.add("active");
+    }
+
+    // صفحات عادية
+    if (href === page) {
+      link.classList.add("active");
+    }
+  });
+
+  // Services main page
+  if (page === "Services.html") {
+    const servicesBtn = document.querySelector(".dropbtn");
+    if (servicesBtn) servicesBtn.classList.add("active");
+  }
+
+  // Service detail pages
+  if (page.startsWith("service-")) {
+    const servicesBtn = document.querySelector(".dropbtn");
+    if (servicesBtn) servicesBtn.classList.add("active");
+
+    document.querySelectorAll(".dropdown-content a").forEach(link => {
+      if (link.getAttribute("href") === page) {
+        link.classList.add("active");
+      }
+    });
+  }
+
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Contact – Zero Gravity Productions</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+<style>
+:root{
+  --black:#0a0a0a;
+  --white:#ffffff;
+  --green:#22A006;
+  --muted:#9a9a9a;
+  --soft:rgba(255,255,255,.08);
+}
+
+*{margin:0;padding:0;box-sizing:border-box}
+
+html,body{
+  background:var(--black);
+  color:var(--white);
+  font-family:'Inter',sans-serif;
+  overflow-x:hidden;
+}
+
+/* ================= HEADER (unchanged) ================= */
+/* ================= HEADER ================= */
+header{
+  position:fixed;
+  top:0;left:0;
+  width:100%;
+  height:90px;
+  padding:0 10%;
+  display:grid;
+  grid-template-columns:auto 1fr auto;
+  align-items:center;
+  background:linear-gradient(to bottom,rgba(0,0,0,.7),transparent);
+  z-index:1000;
+}
+
+.logo img{height:80px}
+
+nav{
+  display:flex;
+  justify-content:center;
+  gap:48px;
+}
+nav a{
+  font-size:.8rem;
+  letter-spacing:2px;
+  color:var(--muted);
+  text-decoration:none;
+  position:relative;
+}
+nav a::after{
+  content:"";
+  position:absolute;
+  left:0;bottom:-6px;
+  width:0;height:2px;
+  background:var(--green);
+  transition:.3s;
+}
+nav a:hover{color:#fff}
+nav a:hover::after{width:100%}
+
+.socials{
+  display:flex;
+  gap:18px;
+}
+
+.socials a{
+  font-size:18px;
+  color:var(--muted);
+  transition:color .3s ease, transform .3s ease, text-shadow .3s ease;
+}
+
+.socials a:hover{
+  color:var(--green);
+  transform:translateY(-2px);
+  text-shadow:0 0 12px rgba(34,160,6,.45);
+}
+
+/* تأكيد أن الأيقونة ترث اللون */
+.socials i{
+  pointer-events:none;
+}
+
+
+.main-nav a {
+  text-decoration: none;
+  color: #fff;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  font-size: 14px;
+  position: relative;
+}
+
+.dropdown {
+  position: relative;
+}
+
+.dropbtn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.arrow {
+  font-size: 11px;
+  transition: transform 0.3s ease;
+}
+
+.dropdown-content {
+  position: absolute;
+  top: 140%;
+  left: 0;
+  background: rgba(0, 0, 0, 0.85);
+  backdrop-filter: blur(8px);
+  min-width: 260px;
+  padding: 12px 0;
+  display: none;
+  flex-direction: column;
+  border-radius: 8px;
+  box-shadow: 0 15px 40px rgba(0,0,0,0.6);
+  z-index: 999;
+}
+
+.dropdown-content a {
+  padding: 12px 24px;
+  font-size: 13px;
+  letter-spacing: 0.06em;
+}
+
+.dropdown-content a:hover {
+  background: rgba(255,255,255,0.08);
+}
+
+.dropdown:hover .dropdown-content {
+  display: flex;
+}
+
+.dropdown:hover .arrow {
+  transform: rotate(180deg);
+}
+
+/* Active link */
+.main-nav a.active {
+  color: #fff;
+}
+
+/* خط سفلي سينمائي */
+.main-nav a.active::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -6px;
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(90deg, #ffffff, rgba(255,255,255,0.3));
+}
+
+/* Active داخل الدروب داون */
+.dropdown-content a.active {
+  background: rgba(255,255,255,0.12);
+}
+
+/* لما SERVICES تكون Active يلف السهم */
+.dropbtn.active .arrow {
+  transform: rotate(180deg);
+}
+
+.main-nav {
+  display: flex;
+  gap: 32px;
+  align-items: center;
+}
+
+.main-nav a {
+  text-decoration: none;
+  color: #fff;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  font-size: 14px;
+  position: relative;
+}
+
+.dropdown {
+  position: relative;
+}
+
+.dropbtn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.arrow {
+  font-size: 11px;
+  transition: transform 0.3s ease;
+}
+
+.dropdown-content {
+  position: absolute;
+  top: 140%;
+  left: 0;
+  background: rgba(0, 0, 0, 0.85);
+  backdrop-filter: blur(8px);
+  min-width: 260px;
+  padding: 12px 0;
+  display: none;
+  flex-direction: column;
+  border-radius: 8px;
+  box-shadow: 0 15px 40px rgba(0,0,0,0.6);
+  z-index: 999;
+}
+
+.dropdown-content a {
+  padding: 12px 24px;
+  font-size: 13px;
+  letter-spacing: 0.06em;
+}
+
+.dropdown-content a:hover {
+  background: rgba(255,255,255,0.08);
+}
+
+.dropdown:hover .dropdown-content {
+  display: flex;
+}
+
+.dropdown:hover .arrow {
+  transform: rotate(180deg);
+}
+
+/* Active link */
+.main-nav a.active {
+  color: #fff;
+}
+
+/* خط سفلي سينمائي */
+.main-nav a.active::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -6px;
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(90deg, #ffffff, rgba(255,255,255,0.3));
+}
+
+/* Active داخل الدروب داون */
+.dropdown-content a.active {
+  background: rgba(255,255,255,0.12);
+}
+
+/* لما SERVICES تكون Active يلف السهم */
+.dropbtn.active .arrow {
+  transform: rotate(180deg);
+}
+
+/* ================= CONTACT LAYOUT ================= */
+.contact-section{
+  min-height:100vh;
+  padding:160px 10% 120px;
+  display:grid;
+  grid-template-columns:1.1fr .9fr;
+  gap:120px;
+  align-items:center;
+}
+
+/* LEFT SIDE */
+.contact-left span{
+  display:block;
+  font-size:.75rem;
+  letter-spacing:3px;
+  color:var(--green);
+  margin-bottom:26px;
+}
+
+.contact-left h1{
+  font-size:clamp(2.4rem,4.2vw,3.4rem);
+  font-weight:500;
+  line-height:1.25;
+  margin-bottom:28px;
+}
+
+.contact-left p{
+  color:var(--muted);
+  max-width:460px;
+  line-height:1.75;
+}
+
+/* CTA Buttons */
+.contact-actions{
+  margin-top:56px;
+  display:flex;
+  gap:22px;
+}
+
+.primary-btn{
+  border:1px solid var(--green);
+  background:transparent;
+  color:var(--green);
+  padding:18px 46px;
+  font-size:.8rem;
+  letter-spacing:3px;
+  cursor:pointer;
+  transition:.35s ease;
+}
+
+.primary-btn:hover{
+  background:var(--green);
+  color:#000;
+  box-shadow:0 0 26px rgba(34,160,6,.45);
+  transform:translateY(-2px);
+}
+
+.secondary-btn{
+  border:1px solid var(--soft);
+  background:transparent;
+  color:#fff;
+  padding:18px 42px;
+  font-size:.75rem;
+  letter-spacing:2px;
+  cursor:pointer;
+  transition:.35s ease;
+}
+
+.secondary-btn:hover{
+  border-color:var(--green);
+  color:var(--green);
+}
+
+/* RIGHT SIDE */
+.contact-right{
+  border-left:1px solid var(--soft);
+  padding-left:70px;
+}
+
+.contact-item{
+  margin-bottom:42px;
+}
+
+.contact-item span{
+  display:block;
+  font-size:.7rem;
+  letter-spacing:2px;
+  color:var(--muted);
+  margin-bottom:10px;
+}
+
+.contact-item strong{
+  display:block;
+  font-size:1.1rem;
+  font-weight:500;
+  margin-bottom:6px;
+}
+
+.contact-item a{
+  display:block;
+  color:#fff;
+  text-decoration:none;
+  margin-bottom:4px;
+}
+
+.contact-item a:hover{color:var(--green)}
+
+/* ================= POPUP ================= */
+.overlay{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,.75);
+  backdrop-filter:blur(6px);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  opacity:0;
+  pointer-events:none;
+  transition:.45s ease;
+  z-index:2000;
+}
+
+.overlay.active{
+  opacity:1;
+  pointer-events:auto;
+}
+
+.modal{
+  background:#0a0a0a;
+  border:1px solid var(--soft);
+  padding:64px;
+  width:100%;
+  max-width:520px;
+  text-align:center;
+  transform:scale(.9) translateY(40px);
+  opacity:0;
+  transition:.45s ease;
+  box-shadow:0 0 80px rgba(34,160,6,.25);
+}
+
+.overlay.active .modal{
+  transform:scale(1) translateY(0);
+  opacity:1;
+}
+
+.modal h3{
+  font-size:1.9rem;
+  font-weight:500;
+  margin-bottom:36px;
+}
+
+.modal input,
+.modal textarea{
+  width:100%;
+  background:#050505;
+  border:1px solid var(--soft);
+  padding:14px 16px;
+  color:#fff;
+  margin-bottom:18px;
+  font-family:inherit;
+}
+
+.modal textarea{height:120px}
+
+.modal input:focus,
+.modal textarea:focus{
+  outline:none;
+  border-color:var(--green);
+}
+
+.modal button{
+  width:100%;
+  margin-top:10px;
+  border:1px solid var(--green);
+  background:transparent;
+  color:var(--green);
+  padding:16px;
+  letter-spacing:3px;
+  cursor:pointer;
+  transition:.35s ease;
+}
+
+.modal button:hover{
+  background:var(--green);
+  color:#000;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">
+    <img src="https://res.cloudinary.com/dcbxuax2c/image/upload/v1770857068/Untitled_design_-_2026-02-12T034355.563_imo36h.png">
+  </div>
+
+<nav class="main-nav">
+  <a href="index.html">HOME</a>
+  <a href="about-us.html">ABOUT</a>
+
+  <div class="dropdown">
+    <a href="Services.html" class="dropbtn">
+      SERVICES <span class="arrow">▾</span>
+    </a>
+    <div class="dropdown-content">
+      <a href="service-advertising.html">Cinematic Advertising</a>
+      <a href="service-film.html">Film & Artistic Production</a>
+      <a href="service-technical.html">AI & Technical Production</a>
+    </div>
+  </div>
+
+  <a href="Media.html">MEDIA</a>
+  <a href="cta.html">CONTACT</a>
+</nav>
+
+  <div class="socials">
+    <a href="#"><i class="fa-brands fa-youtube"></i></a>
+    <a href="mailto:info@zerogravityjo.com"><i class="fa-regular fa-envelope"></i></a>
+    <a href="#"><i class="fa-brands fa-linkedin-in"></i></a>
+  </div>
+</header>
+
+<section class="contact-section">
+
+  <div class="contact-left">
+    <span>CONTACT</span>
+    <h1>Let’s create something cinematic.</h1>
+    <p>
+      We collaborate with brands, institutions, and creatives
+      to develop cinematic films, commercials, and visual stories
+      with lasting impact.
+    </p>
+
+    <div class="contact-actions">
+      <button class="primary-btn">START A CONVERSATION</button>
+      <button class="secondary-btn" id="openForm">CONTACT FORM</button>
+    </div>
+  </div>
+
+  <div class="contact-right">
+    <div class="contact-item">
+      <span>STUDIO</span>
+      <strong>Zero Gravity Productions</strong>
+      <a href="https://www.zerogravityjo.com" target="_blank">www.zerogravityjo.com</a>
+    </div>
+
+    <div class="contact-item">
+      <span>PHONE</span>
+      <a href="tel:+962799980898">+962 79 99 80 898</a>
+      <a href="tel:+962792993170">+962 79 29 93 170</a>
+    </div>
+
+    <div class="contact-item">
+      <span>EMAIL</span>
+      <a href="mailto:info@zerogravityjo.com">info@zerogravityjo.com</a>
+    </div>
+  </div>
+
+</section>
+
+<!-- CONTACT FORM POPUP -->
+<div class="overlay" id="overlay">
+  <div class="modal">
+    <h3>Contact Form</h3>
+    <input placeholder="Your name">
+    <input placeholder="Your email">
+    <textarea placeholder="Tell us about your project"></textarea>
+    <button>SEND MESSAGE</button>
+  </div>
+</div>
+
+<script>
+document.getElementById("openForm").onclick=()=>{
+  document.getElementById("overlay").classList.add("active");
+};
+document.getElementById("overlay").onclick=e=>{
+  if(e.target.id==="overlay"){
+    e.target.classList.remove("active");
+  }
+};
+</script>
+
+</body><script>
+document.addEventListener("DOMContentLoaded", () => {
+  const currentPage = location.pathname.split("/").pop() || "index.html";
+
+  document.querySelectorAll(".main-nav a").forEach(link => {
+    const href = link.getAttribute("href");
+
+    if (href === currentPage) {
+      link.classList.add("active");
+    }
+
+    // Pages داخل Services
+    if (currentPage.startsWith("service-")) {
+      if (link.classList.contains("dropbtn")) {
+        link.classList.add("active");
+      }
+    }
+  });
+
+  // Highlight active service inside dropdown
+  if (currentPage.startsWith("service-")) {
+    document.querySelectorAll(".dropdown-content a").forEach(link => {
+      if (link.getAttribute("href") === currentPage) {
+        link.classList.add("active");
+      }
+    });
+  }
+});
+</script>
+</html>

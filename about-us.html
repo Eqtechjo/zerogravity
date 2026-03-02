@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>About Us – Zero Gravity Productions</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+
+<style>
+:root{
+--black:#000;
+--white:#fff;
+--green:#22A006;
+--green-soft:rgba(34,160,6,.25);
+--muted:#9a9a9a;
+}
+
+*{margin:0;padding:0;box-sizing:border-box}
+
+body{
+background:#000;
+color:#fff;
+font-family:'Inter',sans-serif;
+overflow-x:hidden;
+}
+
+/* ================= CURSOR ================= */
+html, body{
+cursor: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPSczMicgaGVpZ2h0PSczMicgdmlld0JveD0nMCAwIDMyIDMyJz48cGF0aCBmaWxsPScjMjJBMDA2JyBkPSdNNCAyIEw0IDI2IEwxMCAyMCBMMTQgMzAgTDE4IDI4IEwxNCAxOCBMMjIgMTggWicvPjwvc3ZnPg==") 4 4, auto;
+}
+
+/* ================= GRAIN ================= */
+#grain{
+position:fixed;
+inset:0;
+pointer-events:none;
+z-index:999;
+background:url("https://grainy-gradients.vercel.app/noise.svg");
+opacity:.07;
+}
+
+/* ================= HEADER ================= */
+.main-header{
+  position:fixed;
+  top:0; left:0;
+  width:100%;
+  height:90px;
+  padding:0 10%;
+  display:grid;
+  grid-template-columns:auto 1fr auto;
+  align-items:center;
+  background:linear-gradient(to bottom,rgba(0,0,0,.7),transparent);
+  z-index:1500;
+}
+
+.logo img{height:80px}
+
+
+/* NAV CENTER */
+.main-nav{
+  display:flex;
+  justify-content:center;
+  gap:48px;
+}
+
+.main-nav a{
+  font-size:.8rem;
+  letter-spacing:2px;
+  color:var(--muted);
+  text-decoration:none;
+  position:relative;
+}
+
+.main-nav a::after{
+  content:"";
+  position:absolute;
+  left:0;
+  bottom:-6px;
+  width:0;
+  height:2px;
+  background:var(--green);
+  transition:.3s;
+}
+
+.main-nav a:hover{
+  color:#fff;
+}
+
+.main-nav a:hover::after{
+  width:100%;
+}
+
+/* SOCIALS RIGHT */
+.socials{
+  display:flex;
+  gap:18px;
+}
+
+.socials a{
+  font-size:18px;
+  color:var(--muted);
+  transition:color .3s ease, transform .3s ease, text-shadow .3s ease;
+}
+
+.socials a:hover{
+  color:var(--green);
+  transform:translateY(-2px);
+  text-shadow:0 0 12px rgba(34,160,6,.45);
+}
+
+/* تأكيد أن الأيقونة ترث اللون */
+.socials i{
+  pointer-events:none;
+}
+
+.main-nav {
+  display: flex;
+  gap: 32px;
+  align-items: center;
+}
+
+.main-nav a {
+  text-decoration: none;
+  color: #fff;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  font-size: 14px;
+  position: relative;
+}
+
+.dropdown {
+  position: relative;
+}
+
+.dropbtn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.arrow {
+  font-size: 11px;
+  transition: transform 0.3s ease;
+}
+
+.dropdown-content {
+  position: absolute;
+  top: 140%;
+  left: 0;
+  background: rgba(0, 0, 0, 0.85);
+  backdrop-filter: blur(8px);
+  min-width: 260px;
+  padding: 12px 0;
+  display: none;
+  flex-direction: column;
+  border-radius: 8px;
+  box-shadow: 0 15px 40px rgba(0,0,0,0.6);
+  z-index: 999;
+}
+
+.dropdown-content a {
+  padding: 12px 24px;
+  font-size: 13px;
+  letter-spacing: 0.06em;
+}
+
+.dropdown-content a:hover {
+  background: rgba(255,255,255,0.08);
+}
+
+.dropdown:hover .dropdown-content {
+  display: flex;
+}
+
+.dropdown:hover .arrow {
+  transform: rotate(180deg);
+}
+
+/* Active link */
+.main-nav a.active {
+  color: #fff;
+}
+
+/* خط سفلي سينمائي */
+.main-nav a.active::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -6px;
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(90deg, #ffffff, rgba(255,255,255,0.3));
+}
+
+/* Active داخل الدروب داون */
+.dropdown-content a.active {
+  background: rgba(255,255,255,0.12);
+}
+
+/* لما SERVICES تكون Active يلف السهم */
+.dropbtn.active .arrow {
+  transform: rotate(180deg);
+}
+/* ================= GLOBAL ================= */
+section{
+padding:140px 10%;
+max-width:1600px;
+margin:auto;
+}
+
+h1{
+font-size:clamp(3rem,6vw,4.8rem);
+font-weight:500;
+margin-bottom:24px;
+}
+
+h2{
+font-size:clamp(2.2rem,4vw,3rem);
+font-weight:500;
+margin-bottom:26px;
+}
+
+p{
+color:var(--muted);
+line-height:1.8;
+max-width:900px;
+font-size:1.05rem;
+}
+
+/* ================= HERO ================= */
+#hero{
+height:100vh;
+display:flex;
+align-items:flex-end;
+padding-bottom:10%;
+background:
+radial-gradient(circle at center,rgba(34,160,6,.25),transparent 65%);
+}
+
+#hero .content{
+max-width:900px;
+}
+
+/* ================= BLOCK ================= */
+.block{
+margin-bottom:120px;
+position:relative;
+}
+
+.divider{
+width:120px;
+height:2px;
+background:var(--green);
+margin:32px 0 42px;
+}
+
+/* ================= VIDEO ================= */
+.video{
+aspect-ratio:16/9;
+border:1px solid var(--green-soft);
+overflow:hidden;
+background:#000;
+}
+.video iframe{
+width:100%;
+height:100%;
+border:0;
+}
+
+/* ================= FOOTER ================= */
+footer{
+padding:80px 10%;
+border-top:1px solid rgba(255,255,255,.08);
+color:var(--muted);
+text-align:center;
+font-size:.85rem;
+}
+
+/* ================= REVEAL ================= */
+.reveal{
+opacity:0;
+transform:translateY(80px);
+filter:blur(14px);
+}
+</style>
+</head>
+
+<body>
+
+<div id="grain"></div>
+
+<header class="main-header">
+  <div class="logo">
+    <img src="https://res.cloudinary.com/dcbxuax2c/image/upload/v1770857068/Untitled_design_-_2026-02-12T034355.563_imo36h.png">
+  </div>
+
+<nav class="main-nav">
+  <a href="index.html">HOME</a>
+  <a href="about-us.html">ABOUT</a>
+
+  <div class="dropdown">
+    <a href="Services.html" class="dropbtn">
+      SERVICES <span class="arrow">▾</span>
+    </a>
+    <div class="dropdown-content">
+      <a href="service-advertising.html">Cinematic Advertising</a>
+      <a href="service-film.html">Film & Artistic Production</a>
+      <a href="service-technical.html">AI & Technical Production</a>
+    </div>
+  </div>
+
+  <a href="Media.html">MEDIA</a>
+  <a href="cta.html">CONTACT</a>
+</nav>
+
+ <div class="socials">
+  <!-- YouTube -->
+  <a href="https://www.youtube.com/@zerogravity" target="_blank" aria-label="YouTube">
+    <i class="fa-brands fa-youtube"></i>
+  </a>
+
+  <!-- Email -->
+  <a href="mailto:info@zerogravityjo.com" aria-label="Email">
+    <i class="fa-regular fa-envelope"></i>
+  </a>
+
+  <!-- LinkedIn -->
+  <a href="https://www.linkedin.com/company/zerogravity" target="_blank" aria-label="LinkedIn">
+    <i class="fa-brands fa-linkedin-in"></i>
+  </a>
+</div>
+</header>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="content reveal">
+    <h1>About Zero Gravity</h1>
+    <p>
+      A cinematic production studio driven by storytelling, emotion,
+      and evolving creative technologies.
+    </p>
+  </div>
+</section>
+
+<section class="block reveal">
+  <h2>Studio Overview</h2>
+  <div class="divider"></div>
+  <p>
+    Zero Gravity Productions is a multidisciplinary creative studio specializing in
+    cinematic films, TV commercials, documentaries, branded content, and music videos.
+    <br><br>
+    For nearly 15 years, we have partnered with brands, institutions, and organizations
+    seeking visual narratives that go beyond conventional storytelling.
+  </p>
+</section>
+
+<section class="block reveal">
+  <h2>Vision</h2>
+  <div class="divider"></div>
+  <p>
+    To redefine visual storytelling by merging human emotion with emerging creative
+    technologies — creating cinematic experiences that reflect the spirit of their time.
+  </p>
+</section>
+
+<section class="block reveal">
+  <h2>Mission</h2>
+  <div class="divider"></div>
+  <p>
+    To craft meaningful cinematic content that resonates emotionally,
+    inspires creatively, and endures culturally.
+  </p>
+</section>
+
+<section class="block reveal">
+  <h2>Creative Philosophy</h2>
+  <div class="divider"></div>
+  <p>
+    Cinema is not just imagery — it is rhythm, silence, and emotion.
+    <br><br>
+    We embrace technology, including AI, not as a replacement for creativity,
+    but as an extension of human imagination.
+  </p>
+</section>
+
+<section class="block reveal">
+  <h2>Art × Cinema × AI</h2>
+  <div class="divider"></div>
+  <p>
+    Our workflow blends classical filmmaking techniques with experimental AI-driven
+    processes — producing visuals that feel timeless yet future-forward.
+  </p>
+</section>
+
+<section class="block reveal">
+  <h2>Introduction Film</h2>
+  <div class="divider"></div>
+  <div class="video">
+    <iframe src="https://www.youtube.com/embed/oaZG_uHrciQ?autoplay=0&mute=1&controls=1&rel=0"></iframe>
+  </div>
+</section>
+
+<footer>
+© Zero Gravity Productions · Amman · Cinematic Storytelling
+</footer>
+
+<script>
+gsap.registerPlugin(ScrollTrigger)
+
+gsap.utils.toArray(".reveal").forEach(el=>{
+  gsap.to(el,{
+    opacity:1,
+    y:0,
+    filter:"blur(0px)",
+    duration:1.6,
+    ease:"power3.out",
+    scrollTrigger:{
+      trigger:el,
+      start:"top 85%",
+      once:true
+    }
+  })
+})
+</script>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+  const path = window.location.pathname;
+  const page = decodeURIComponent(path.substring(path.lastIndexOf("/") + 1));
+
+  document.querySelectorAll(".main-nav a").forEach(link => {
+    const href = link.getAttribute("href");
+
+    // Home
+    if ((page === "" || page === "index.html") && href === "index.html") {
+      link.classList.add("active");
+    }
+
+    // صفحات عادية
+    if (href === page) {
+      link.classList.add("active");
+    }
+  });
+
+  // Services main page
+  if (page === "Services.html") {
+    const servicesBtn = document.querySelector(".dropbtn");
+    if (servicesBtn) servicesBtn.classList.add("active");
+  }
+
+  // Service detail pages
+  if (page.startsWith("service-")) {
+    const servicesBtn = document.querySelector(".dropbtn");
+    if (servicesBtn) servicesBtn.classList.add("active");
+
+    document.querySelectorAll(".dropdown-content a").forEach(link => {
+      if (link.getAttribute("href") === page) {
+        link.classList.add("active");
+      }
+    });
+  }
+
+});
+</script>
+</body>
+</html>
